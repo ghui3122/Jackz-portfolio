@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jackz Live — Roblox Game Tester</title>
+  <meta name="description" content="Track live Roblox game player counts and test Roblox experiences." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght+400;500;600;700;800&family=Space+Grotesk:wght+600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <nav class="nav">
+    <a class="brand" href="#">
+      <span class="brand-mark">J</span>
+      <span>JACKZ<span class="muted">LIVE</span></span>
+    </a>
+    <div class="nav-status"><span class="status-dot"></span> Systems operational</div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span>LIVE</span> ROBLOX TESTING HUB</div>
+      <h1>Track every player.<br><span>In real time.</span></h1>
+      <p>Paste a Roblox game link and instantly monitor live CCU, player counts, servers, and performance.</p>
+
+      <form id="game-form" class="search-box">
+        <div class="search-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M10.5 18a7.5 7.5 0 1 1 5.1-13 7.5 7.5 0 0 1-2.2 12.5l4.6 4.6-1.4 1.4-4.6-4.6A7.5 7.5 0 0 1 10.5 18Zm0-2.5a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/></svg>
+        </div>
+        <input id="game-url" type="text" placeholder="Paste a Roblox game URL or Universe ID" autocomplete="off" aria-label="Roblox game URL or Universe ID" />
+        <button type="submit"><span>Track game</span><b>→</b></button>
+      </form>
+      <div id="error" class="error" role="alert"></div>
+
+      <div class="quick-links">
+        <span>Try a popular game</span>
+        <button type="button" data-universe="default">Adopt Me!</button>
+        <button type="button" data-universe="default">Blox Fruits</button>
+      </div>
+    </section>
+
+    <section id="stats" class="stats-section hidden">
+      <div class="game-card">
+        <div class="game-art" id="game-art">
+          <div class="game-placeholder">R</div>
+        </div>
+        <div class="game-info">
+          <div class="live-label"><span></span> LIVE</div>
+          <h2 id="game-name">Loading game...</h2>
+          <p id="game-id">Universe ID: —</p>
+          <a id="game-link" href="#" target="_blank" rel="noopener">Open in Roblox <span>↗</span></a>
+        </div>
+      </div>
+
+      <div class="metric-grid">
+        <article class="metric-card accent">
+          <div class="metric-head"><span>Current CCU</span><span class="pulse"></span></div>
+          <strong id="playing-count">—</strong>
+          <div class="metric-foot"><span class="trend">● Live</span><span>Players now</span></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-head"><span>Favorite Count</span></div>
+          <strong id="favorites-count">—</strong>
+          <div class="metric-foot"><span class="trend muted-trend">★</span><span>Favorites</span></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-head"><span>Visits</span></div>
+          <strong id="visits-count">—</strong>
+          <div class="metric-foot"><span class="trend blue-trend">↗</span><span>Total visits</span></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-head"><span>Active Servers</span></div>
+          <strong id="servers-count">—</strong>
+          <div class="metric-foot"><span class="trend green-trend">●</span><span>Public servers</span></div>
+        </article>
+      </div>
+
+      <div class="activity-row">
+        <div>
+          <span class="activity-label">Last updated</span>
+          <strong id="last-updated">Just now</strong>
+        </div>
+        <div>
+          <span class="activity-label">Refresh rate</span>
+          <strong>Every 30 seconds</strong>
+        </div>
+        <button id="refresh-btn" type="button">Refresh now <span>↻</span></button>
+      </div>
+    </section>
+
+    <section class="features">
+      <article><div class="feature-icon">◉</div><h3>Live player tracking</h3><p>Monitor concurrent users with automatic updates every 30 seconds.</p></article>
+      <article><div class="feature-icon">⌁</div><h3>Instant game lookup</h3><p>Paste any Roblox game link or enter a Universe ID to begin tracking.</p></article>
+      <article><div class="feature-icon">↗</div><h3>Detailed analytics</h3><p>View player totals, favorites, visits, and active public servers.</p></article>
+    </section>
+  </main>
+
+  <footer><span>JACKZ LIVE</span><p>Built for Roblox testers.</p></footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
