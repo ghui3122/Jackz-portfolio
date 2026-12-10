@@ -80,10 +80,28 @@ main { width: min(1120px, calc(100% - 40px)); margin: auto; }
 .activity-row strong { font-size: 12px; }.activity-label { color: #747f95; font-size: 11px; }
 .activity-row button { height: 42px; border: 1px solid var(--line); border-radius: 8px; background: #1a2030; color: #bdc5d3; font: 600 12px Inter; padding: 0 14px; cursor: pointer; }.activity-row button span { margin-left: 8px; }
 
+.about-section { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; margin: 30px 0 12px; padding: 58px 0; border-top: 1px solid var(--line); }
+.section-eyebrow { color: var(--red); font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+.about-copy h2, .contact-section h2 { margin: 12px 0 16px; font: 700 clamp(36px, 5vw, 58px)/1 "Space Grotesk", sans-serif; letter-spacing: -2px; }
+.about-copy h2 span { color: transparent; background: linear-gradient(90deg, #879cff, #d28cff); background-clip: text; -webkit-background-clip: text; }
+.about-copy p, .contact-section p { max-width: 530px; margin: 0; color: var(--muted); line-height: 1.8; }
+.portfolio-totals { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.total-card { min-height: 220px; display: flex; flex-direction: column; justify-content: center; padding: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+.total-card:first-child { border-color: rgba(255,77,103,.22); }
+.total-card span { color: #929cad; font-size: 13px; }
+.total-card strong { margin: 14px 0 8px; font: 700 38px "Space Grotesk", sans-serif; }
+.total-card small { color: #747f95; }
+
 .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; border-top: 1px solid var(--line); padding: 38px 0 70px; }
 .features article { padding: 18px; }
 .feature-icon { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 9px; color: #98a7ff; background: rgba(255,255,255,.02); }
 .features h3 { margin: 16px 0 8px; font-size: 14px; }.features p { margin: 0; color: #7d8698; font-size: 12px; line-height: 1.7; }
+
+.contact-section { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-bottom: 70px; padding: 44px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(135deg, rgba(108,135,255,.08), rgba(255,77,103,.06)); }
+.contact-section h2 { font-size: 48px; }
+.contact-button { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 24px; height: 54px; padding: 0 22px; border-radius: 10px; background: linear-gradient(135deg, #ff566c, #e44262); color: white; text-decoration: none; font-weight: 700; }
+.contact-button span { font-size: 20px; }
+
 footer { width: min(1120px, calc(100% - 40px)); height: 80px; margin: auto; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; color: #69738a; font-size: 11px; } footer span { color: #aeb5c2; font-weight: 800; }
 
 @media (max-width: 760px) {
@@ -91,5 +109,6 @@ footer { width: min(1120px, calc(100% - 40px)); height: 80px; margin: auto; bord
   .search-box { height: auto; flex-wrap: wrap; padding: 8px; }.search-icon { width: 40px; }.search-box input { height: 50px; width: calc(100% - 40px); }.search-box button { width: 100%; justify-content: center; }
   .quick-links { flex-wrap: wrap; }.quick-links span { width: 100%; margin-bottom: 4px; }
   .metric-grid { grid-template-columns: repeat(2, 1fr); }.features { grid-template-columns: 1fr; }.activity-row { grid-template-columns: 1fr 1fr; gap: 12px; }.activity-row button { grid-column: 1 / -1; }
+  .about-section { grid-template-columns: 1fr; }.contact-section { align-items: flex-start; flex-direction: column; padding: 32px 24px; }
 }
-@media (max-width: 460px) { main, .nav, footer { width: calc(100% - 28px); }.hero h1 { font-size: 46px; }.game-card { align-items: flex-start; }.game-art { width: 86px; height: 86px; }.metric-grid { grid-template-columns: 1fr; } }
+@media (max-width: 460px) { main, .nav, footer { width: calc(100% - 28px); }.hero h1 { font-size: 46px; }.game-card { align-items: flex-start; }.game-art { width: 86px; height: 86px; }.metric-grid, .portfolio-totals { grid-template-columns: 1fr; }.contact-section h2 { font-size: 40px; } }

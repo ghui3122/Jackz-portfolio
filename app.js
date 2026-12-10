@@ -16,10 +16,15 @@ const ids = {
   universe: document.querySelector('#game-id'),
   link: document.querySelector('#game-link'),
   art: document.querySelector('#game-art'),
-  updated: document.querySelector('#last-updated')
+  updated: document.querySelector('#last-updated'),
+  totalCcu: document.querySelector('#total-ccu'),
+  totalVisits: document.querySelector('#total-visits')
 };
 
-const formatNumber = (number) => new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(number || 0);
+const formatNumber = (number) => new Intl.NumberFormat('en-US', {
+  notation: 'compact',
+  maximumFractionDigits: 1
+}).format(number || 0);
 
 function getUniverseFromUrl(value) {
   const text = value.trim();
@@ -27,12 +32,8 @@ function getUniverseFromUrl(value) {
 
   try {
     const url = new URL(text.startsWith('http') ? text : `https://${text}`);
-    const match = url.href.match(/(?:games|universes)\/(\d+)/i);
+    const match = url.href.match(/(?:games|universes)/(\d+)/i);
     if (match) return match[1];
-
-    // Place links may use /games/<PlaceId>/Title. Resolve the place ID below.
-    const placeMatch = url.pathname.match(/\/games\/(\d+)/i);
-    if (placeMatch) return placeMatch[1];
   } catch (_) {}
 
   return null;
@@ -42,19 +43,17 @@ async function resolveUniverseId(value) {
   const detected = getUniverseFromUrl(value);
   if (!detected) throw new Error('Enter a valid Roblox game URL or numeric Universe/Place ID.');
 
-  if (/^\d+$/.test(detected)) {
-    // Try Universe ID first, then Place ID.
-    try {
-      const universeResponse = await fetch(`https://apis.roblox.com/universes/v1/universes/${detected}`);
-      if (universeResponse.ok) return detected;
-    } catch (_) {}
+  try {
+    const universeResponse = await fetch(`https://apis.roblox.com/universes/v1/universes/${detected}`);
+    if (universeResponse.ok) return detected;
+  } catch (_) {}
 
-    const placeResponse = await fetch(`https://apis.roblox.com/universes/v1/places/${detected}/universe`);
-    if (placeResponse.ok) {
-      const data = await placeResponse.json();
-      if (data.universeId) return String(data.universeId);
-    }
+  const placeResponse = await fetch(`https://apis.roblox.com/universes/v1/places/${detected}/universe`);
+  if (placeResponse.ok) {
+    const data = await placeResponse.json();
+    if (data.universeId) return String(data.universeId);
   }
+
   return detected;
 }
 
@@ -80,8 +79,16 @@ async function fetchGameData(id) {
   return { game, universeData, serversData, thumbnail: thumbnails.data?.[0]?.imageUrl };
 }
 
+function updatePortfolioTotals(game) {
+  const ccu = Number(game.playing) || 0;
+  const visits = Number(game.visits) || 0;
+  ids.totalCcu.textContent = formatNumber(ccu);
+  ids.totalVisits.textContent = formatNumber(visits);
+}
+
 async function updateData() {
   if (!universeId) return;
+
   try {
     const data = await fetchGameData(universeId);
     const game = data.game;
@@ -94,10 +101,17 @@ async function updateData() {
     ids.servers.textContent = formatNumber(data.serversData.data?.length || 0);
     ids.link.href = `https://www.roblox.com/games/${game.rootPlaceId}`;
 
-    if (data.thumbnail) ids.art.innerHTML = `<img src="${data.thumbnail}" alt="${game.name}">`;
-    else ids.art.innerHTML = `<div class="game-placeholder">${game.name[0] || 'R'}</div>`;
+    updatePortfolioTotals(game);
 
-    ids.updated.textContent = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit' }).format(new Date());
+    if (data.thumbnail) {
+      ids.art.innerHTML = `<img src="${data.thumbnail}" alt="${game.name}">`;
+    } else {
+      ids.art.innerHTML = `<div class="game-placeholder">${game.name[0] || 'R'}</div>`;
+    }
+
+    ids.updated.textContent = new Intl.DateTimeFormat('en-US', {
+      hour: 'numeric', minute: '2-digit', second: '2-digit'
+    }).format(new Date());
   } catch (err) {
     error.textContent = err.message || 'Unable to load live game data.';
   }
@@ -122,7 +136,7 @@ async function trackGame(value) {
 }
 
 form.addEventListener('submit', (event) => {
-  event.preventEvent();
+  event.preventDefault();
   trackGame(input.value);
 });
 

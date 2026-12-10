@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jackz Live — Roblox Game Tester</title>
-  <meta name="description" content="Track live Roblox game player counts and test Roblox experiences." />
+  <title>Jackz — Roblox Tester</title>
+  <meta name="description" content="Jackz is a Roblox tester tracking live game player counts and performance." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght+400;500;600;700;800&family=Space+Grotesk:wght+600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -15,17 +15,17 @@
   <div class="ambient ambient-two"></div>
 
   <nav class="nav">
-    <a class="brand" href="#">
+    <a class="brand" href="#top">
       <span class="brand-mark">J</span>
       <span>JACKZ<span class="muted">LIVE</span></span>
     </a>
     <div class="nav-status"><span class="status-dot"></span> Systems operational</div>
   </nav>
 
-  <main>
-    <section class="hero">
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="eyebrow"><span>LIVE</span> ROBLOX TESTING HUB</div>
-      <h1>Track every player.<br><span>In real time.</span></h1>
+      <h1 id="hero-title">Track every player.<br><span>In real time.</span></h1>
       <p>Paste a Roblox game link and instantly monitor live CCU, player counts, servers, and performance.</p>
 
       <form id="game-form" class="search-box">
@@ -44,7 +44,7 @@
       </div>
     </section>
 
-    <section id="stats" class="stats-section hidden">
+    <section id="stats" class="stats-section hidden" aria-label="Live game statistics">
       <div class="game-card">
         <div class="game-art" id="game-art">
           <div class="game-placeholder">R</div>
@@ -81,15 +81,29 @@
       </div>
 
       <div class="activity-row">
-        <div>
-          <span class="activity-label">Last updated</span>
-          <strong id="last-updated">Just now</strong>
-        </div>
-        <div>
-          <span class="activity-label">Refresh rate</span>
-          <strong>Every 30 seconds</strong>
-        </div>
+        <div><span class="activity-label">Last updated</span><strong id="last-updated">Just now</strong></div>
+        <div><span class="activity-label">Refresh rate</span><strong>Every 30 seconds</strong></div>
         <button id="refresh-btn" type="button">Refresh now <span>↻</span></button>
+      </div>
+    </section>
+
+    <section class="about-section" aria-labelledby="about-title">
+      <div class="about-copy">
+        <div class="section-eyebrow">About me</div>
+        <h2 id="about-title">I’m Jackz, a<br><span>Roblox tester.</span></h2>
+        <p>I test Roblox experiences, monitor live player activity, and help developers understand how their games perform. This hub makes real-time CCU and visit data easy to explore.</p>
+      </div>
+      <div class="portfolio-totals" aria-label="Portfolio totals">
+        <article class="total-card">
+          <span>Total CCU</span>
+          <strong id="total-ccu">—</strong>
+          <small>Across tracked games</small>
+        </article>
+        <article class="total-card">
+          <span>Total Visits</span>
+          <strong id="total-visits">—</strong>
+          <small>Across tracked games</small>
+        </article>
       </div>
     </section>
 
@@ -97,6 +111,15 @@
       <article><div class="feature-icon">◉</div><h3>Live player tracking</h3><p>Monitor concurrent users with automatic updates every 30 seconds.</p></article>
       <article><div class="feature-icon">⌁</div><h3>Instant game lookup</h3><p>Paste any Roblox game link or enter a Universe ID to begin tracking.</p></article>
       <article><div class="feature-icon">↗</div><h3>Detailed analytics</h3><p>View player totals, favorites, visits, and active public servers.</p></article>
+    </section>
+
+    <section class="contact-section" aria-labelledby="contact-title">
+      <div>
+        <div class="section-eyebrow">Get in touch</div>
+        <h2 id="contact-title">Contact me</h2>
+        <p>Want to collaborate on Roblox testing or discuss a game?</p>
+      </div>
+      <a class="contact-button" href="mailto:vikernvineet@gmail.com">Send an email <span>→</span></a>
     </section>
   </main>
 
